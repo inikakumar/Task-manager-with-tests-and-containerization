@@ -3,8 +3,7 @@ import axios from "axios";
 import Dropdown from "./Dropdown";
 import "./App.css";
 
-const API = "http://localhost:8080/api/tasks";
-
+const API = "/api/tasks";
 const PRIORITY_COLORS = {
   HIGH: "#ef4444",
   MEDIUM: "#f59e0b",
