@@ -1,3 +1,5 @@
+![CI](https://github.com/inikakumar/Task-manager-with-tests-and-containerization/actions/workflows/ci.yml/badge.svg)
+
 # 📝 Task Manager — Full Stack Application (with Test Suite)
 
 A full-stack Task Management application built with **Spring Boot 4** (backend) and **React + Vite** (frontend). Users can create, track, filter, and manage tasks with priorities and due dates.
