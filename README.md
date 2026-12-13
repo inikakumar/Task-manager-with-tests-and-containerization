@@ -4,9 +4,24 @@
 
 A full-stack Task Management application built with **Spring Boot 4** (backend) and **React + Vite** (frontend). Users can create, track, filter, and manage tasks with priorities and due dates.
 
-This version adds a **complete test suite** covering all three layers of the backend — repository, service, and controller — so every change is verified before it ships.
+This version adds a **complete test suite** covering all three layers of the backend — repository, service, and controller — so every change is verified before it ships. It also includes an automated **CI/CD pipeline** and Docker containerization.
 
 ---
+
+## ✅ CI Pipeline Proof
+
+The project uses GitHub Actions for Continuous Integration. Every push and pull request runs the full test suite on a clean Ubuntu machine. 
+
+Here is proof that the CI pipeline actively catches broken code and prevents it from being merged:
+
+| ❌ Intentionally Broken Code | ✅ Restored & Passing Code |
+| :---: | :---: |
+
+<img width="752" height="738" alt="Screenshot 2026-12-13 at 1 43 36 PM" src="https://github.com/user-attachments/assets/2ae97c1b-af9c-472e-a9e1-cea9c6d8b9ae" />
+
+-----
+
+<img width="752" height="738" alt="Screenshot 2026-12-13 at 1 45 33 PM" src="https://github.com/user-attachments/assets/c5593f69-6015-40cb-8878-84a89e430337" />
 
 ## 🚀 Features
 
@@ -47,12 +62,13 @@ Run the full suite:
 - 🧪 H2 (test scope)
 - 📦 Maven
 
-**Testing:**
+**Testing & CI/CD:**
 - 🧪 JUnit 5
 - 🎭 Mockito
 - ✅ AssertJ
 - 🌐 MockMvc
 - 🏷️ `@DataJpaTest`, `@WebMvcTest`
+- 🤖 GitHub Actions (CI Pipeline)
 
 **Frontend:**
 - ⚛️ React + Vite
@@ -65,6 +81,7 @@ Run the full suite:
 
 ```
 Project-3---task-manager-with-tests/
+├── .github/workflows/ci.yml                 # CI Pipeline configuration
 ├── src/
 │   ├── main/java/com/inika/task_manager/    # Backend source
 │   │   ├── TaskController.java
@@ -184,6 +201,18 @@ Add `-v` to also delete the stored database data.
 | `PUT` | `/api/tasks/{id}` | Update a task |
 | `PATCH` | `/api/tasks/{id}/complete` | Mark a task complete |
 | `DELETE` | `/api/tasks/{id}` | Delete a task |
+
+---
+
+## 🤝 How to Contribute
+
+This repository uses branch protection and CI pipelines to ensure code quality.
+
+1. Create a new branch: `git checkout -b feat/my-change`
+2. Make your changes, commit, and push to GitHub.
+3. Open a Pull Request (PR) targeting the `main` branch.
+4. Wait for the GitHub Actions CI check to pass (green ✅).
+5. Once the CI check is green, the PR can be merged.
 
 ---
 
