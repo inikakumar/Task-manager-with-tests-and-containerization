@@ -1,4 +1,4 @@
-# Task Manager — Full Stack Application (with Test Suite)
+# 📝 Task Manager — Full Stack Application (with Test Suite)
 
 A full-stack Task Management application built with **Spring Boot 4** (backend) and **React + Vite** (frontend). Users can create, track, filter, and manage tasks with priorities and due dates.
 
@@ -8,12 +8,12 @@ This version adds a **complete test suite** covering all three layers of the bac
 
 ## 🚀 Features
 
-- **CRUD Operations:** Create, Read, Update (Mark as Complete), and Delete tasks
-- **Priority Levels:** `LOW`, `MEDIUM`, `HIGH` with color-coded badges
-- **Smart Sorting:** Tasks sorted by priority (High → Low), then earliest due date
-- **Dynamic Filtering:** Filter by completion status and priority level
-- **Validation & Error Handling:** Backend validation with structured error responses (400 / 404 / 500)
-- **Responsive UI:** Clean, modern interface built with custom CSS
+- 📋 **CRUD Operations:** Create, Read, Update (Mark as Complete), and Delete tasks
+- 🚦 **Priority Levels:** `LOW`, `MEDIUM`, `HIGH` with color-coded badges
+- 🔀 **Smart Sorting:** Tasks sorted by priority (High → Low), then earliest due date
+- 🔍 **Dynamic Filtering:** Filter by completion status and priority level
+- ⚠️ **Validation & Error Handling:** Backend validation with structured error responses (400 / 404 / 500)
+- 📱 **Responsive UI:** Clean, modern interface built with custom CSS
 
 ---
 
@@ -32,30 +32,30 @@ Run the full suite:
 ./mvnw test
 ```
 
-**All 17 tests pass in under 5 seconds** — no MySQL required (repository tests use an in-memory H2 database).
+**All 17 tests pass in under 5 seconds** — no MySQL required (repository tests use an in-memory H2 database) ⚡.
 
 ---
 
 ## 🛠️ Tech Stack
 
 **Backend:**
-- Java 17+
-- Spring Boot 4 (Web MVC, Data JPA)
-- Hibernate
-- H2 (test scope)
-- Maven
+- ☕ Java 17+
+- 🚀 Spring Boot 4 (Web MVC, Data JPA)
+- 🗄️ Hibernate
+- 🧪 H2 (test scope)
+- 📦 Maven
 
 **Testing:**
-- JUnit 5
-- Mockito
-- AssertJ
-- MockMvc
-- `@DataJpaTest`, `@WebMvcTest`
+- 🧪 JUnit 5
+- 🎭 Mockito
+- ✅ AssertJ
+- 🌐 MockMvc
+- 🏷️ `@DataJpaTest`, `@WebMvcTest`
 
 **Frontend:**
-- React + Vite
-- Axios
-- Custom CSS
+- ⚛️ React + Vite
+- 📡 Axios
+- 🎨 Custom CSS
 
 ---
 
@@ -85,20 +85,20 @@ Project-3---task-manager-with-tests/
 
 ## ⚙️ Getting Started
 
-### Prerequisites
-- Java 17+ and Maven
-- Node.js and npm
-- MySQL (for running the app locally)
+### 📌 Prerequisites
+- ☕ Java 17+ and Maven
+- 🟢 Node.js and npm
+- 🐬 MySQL (for running the app locally)
 
-### 1. Run the Backend
+### 1️⃣ Run the Backend
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Backend runs on `http://localhost:8080`.
+Backend runs on `http://localhost:8080` 🌍.
 
-### 2. Run the Frontend (second terminal)
+### 2️⃣ Run the Frontend (second terminal)
 
 ```bash
 cd task_manager_frontend
@@ -106,15 +106,69 @@ npm install
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`.
+Frontend runs on `http://localhost:5173` 🌍.
 
-### 3. Run the Tests
+### 3️⃣ Run the Tests
 
 ```bash
 ./mvnw test
 ```
 
-No MySQL needed — tests use an in-memory H2 database.
+No MySQL needed — tests use an in-memory H2 database 🧪.
+
+---
+
+## 📦 Docker / Containerization
+
+The app can also run as **three containers** — one for each piece — so it works on **any machine with only Docker installed**. No Java, Node, Maven, or MySQL needed on the host machine.
+
+### 🧩 Why three containers?
+
+Each piece of the app is packaged into its **own isolated box** (container). Every box carries its own runtime, so nothing has to be installed on the machine that runs it.
+
+| Piece | What it contains | Why its own container |
+|---|---|---|
+| **Frontend** | React + Vite app, served by Nginx | Needs Node to build, then a web server (Nginx) to serve the files |
+| **Backend** | Spring Boot app, running on Java | Needs Maven to compile, Java to run |
+| **Database** | MySQL 8 | Pre-built official image — just downloaded, never built by us |
+
+The three containers share a **private Docker network**, so they can talk to each other by name (the backend reaches the database at `db`, the frontend reaches the backend at `backend`). Nothing leaks to the outside except the ports we choose.
+
+### 🔨 How each piece is packaged
+
+**Frontend** — built in two stages. First a Node stage runs `npm install` and `npm run build` to produce the static site. Then those built files are copied into a small **Nginx** image, which serves them. The heavy Node build tools are thrown away after building, so the final image is small. A custom Nginx config also forwards any `/api/*` request to the backend container, so the browser and backend can communicate through the frontend.
+
+**Backend** — also built in two stages. A Maven stage compiles the Spring Boot code into a runnable `.jar` file. Then only that `.jar` is copied into a small **Java 17** runtime image, which runs it. Maven, the JDK, and the source code are all left behind — they are only needed to *build*, not to *run*. The database connection details are supplied as environment variables when the container starts, so the same image works anywhere.
+
+**Database** — no build step. The official `mysql:8` image is downloaded as-is. It's configured through environment variables (database name, username, password), and its data is stored in a **Docker volume** so it survives restarts.
+
+### 🤔 Why multi-stage builds?
+
+A single-stage build would leave Maven, the full JDK, all source files, and the entire dependency cache inside the final image — hundreds of megabytes of things that are never used at runtime. Multi-stage builds solve this by doing all the heavy work in an early stage, then copying only the finished artifact into a clean, slim final stage. The result is a much smaller, cleaner, and more secure image that contains exactly what's needed to run — nothing more.
+
+### 🐳 Running with Docker
+
+Everything starts with **one command**:
+
+```bash
+docker compose up --build
+```
+
+This builds the frontend and backend images, downloads the MySQL image, and starts all three containers in the right order (the database first, then the backend once the database is healthy, then the frontend). Once it's up:
+
+| Service | Address |
+|---|---|
+| 🖥️ Frontend | `http://localhost:3000` |
+| ⚙️ Backend | `http://localhost:8080` |
+| 🗄️ Database | internal only (reachable by containers as `db`) |
+
+To stop everything:
+
+```bash
+docker compose down
+```
+
+Add `-v` to also delete the stored database data.
 
 ---
 
@@ -134,5 +188,4 @@ No MySQL needed — tests use an in-memory H2 database.
 ## 👩‍💻 Author
 
 **Inika Kumar**
-- GitHub: [@inikakumar](https://github.com/inikakumar)
-```
+- 🐙 GitHub: [@inikakumar](https://github.com/inikakumar)
